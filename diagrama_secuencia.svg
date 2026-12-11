@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#263445" stroke-width="1.5"/></marker><style>
+text{font-family:Arial,sans-serif;fill:#172536}.title{font-size:24px;font-weight:bold}.actor{fill:#e4edf6;stroke:#263445;stroke-width:2}.life{stroke:#8798a8;stroke-width:1.5;stroke-dasharray:6 6}.msg{stroke:#263445;stroke-width:2;fill:none;marker-end:url(#a)}.ret{stroke:#68798a;stroke-width:1.7;stroke-dasharray:6 4;fill:none;marker-end:url(#a)}.label{font-size:13px}.small{font-size:12px;fill:#536477}
+</style></defs>
+<rect width="1180" height="760" fill="white"/><text x="590" y="42" text-anchor="middle" class="title">Diagrama de secuencia — producto con decoradores</text>
+<g>
+<rect x="35" y="85" width="175" height="55" rx="7" class="actor"/><text x="122" y="118" text-anchor="middle" class="label">Aplicacion / Cliente</text>
+<rect x="275" y="85" width="175" height="55" rx="7" class="actor"/><text x="362" y="118" text-anchor="middle" class="label">TiendaRefacciones</text>
+<rect x="515" y="85" width="175" height="55" rx="7" class="actor"/><text x="602" y="118" text-anchor="middle" class="label">GarantiaExtendida</text>
+<rect x="755" y="85" width="175" height="55" rx="7" class="actor"/><text x="842" y="118" text-anchor="middle" class="label">EntregaExpres</text>
+<rect x="995" y="85" width="150" height="55" rx="7" class="actor"/><text x="1070" y="118" text-anchor="middle" class="label">Refaccion base</text>
+</g>
+<path d="M122 140 V700 M362 140 V700 M602 140 V700 M842 140 V700 M1070 140 V700" class="life"/>
+<path d="M122 190 H1070" class="msg"/><text x="596" y="178" text-anchor="middle" class="label">1. crear RefaccionConcreta("Cadena...", 750)</text>
+<path d="M122 245 H602" class="msg"/><text x="362" y="233" text-anchor="middle" class="label">2. envolver con GarantiaExtendida</text>
+<path d="M122 300 H842" class="msg"/><text x="482" y="288" text-anchor="middle" class="label">3. envolver con EntregaExpres</text>
+<path d="M122 365 H362" class="msg"/><text x="242" y="353" text-anchor="middle" class="label">4. mostrarProducto(titulo, producto)</text>
+<path d="M362 420 H842" class="msg"/><text x="602" y="408" text-anchor="middle" class="label">5. obtenerDescripcion() / obtenerPrecio()</text>
+<path d="M842 465 H1070" class="msg"/><text x="956" y="453" text-anchor="middle" class="small">6. delega al componente interno</text>
+<path d="M1070 510 H842" class="ret"/><text x="956" y="498" text-anchor="middle" class="small">7. descripción y precio base</text>
+<path d="M842 555 H602" class="ret"/><text x="722" y="543" text-anchor="middle" class="small">8. agrega entrega exprés (+$80)</text>
+<path d="M602 600 H362" class="ret"/><text x="482" y="588" text-anchor="middle" class="small">9. agrega garantía (+$150)</text>
+<path d="M362 650 H122" class="ret"/><text x="242" y="638" text-anchor="middle" class="label">10. presenta descripción y total ($980)</text>
+<text x="590" y="725" text-anchor="middle" class="small">Al invertir las envolturas cambia el orden de la descripción, sin cambiar el total aditivo.</text>
+</svg>
